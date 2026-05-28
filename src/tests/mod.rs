@@ -1,3 +1,4 @@
+mod blackjack;
 mod formatter;
 mod integration;
 

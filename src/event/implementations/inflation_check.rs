@@ -1,7 +1,6 @@
 // Check if the economy is fucked
 
 use bigdecimal::BigDecimal;
-use diesel::dsl::sum;
 use diesel::{Connection, MysqlConnection};
 
 use crate::prelude::*;
@@ -34,7 +33,7 @@ impl EventCaller {
             let mut all_doints: BigDecimal = the_bank.doints_on_hand;
 
             // Get how much money all users have
-            let user_total: Option<BigDecimal> = users_table.select(sum(bal_col)).first(conn)?;
+            let user_total: Option<BigDecimal> = users_table.select(diesel::dsl::sum(bal_col)).first(conn)?;
 
             let user_total: BigDecimal = user_total.expect("We should always have this value");
             all_doints += user_total;
