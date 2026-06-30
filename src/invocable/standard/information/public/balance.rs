@@ -16,7 +16,7 @@ pub async fn balance(ctx: PoiseContext<'_>) -> Result<(), BotError> {
     // Get the user, if they dont exist, return false.
     let Some(user) = Users::get_doint_user(ctx.author().id, &mut conn)? else {
         // Couldn't find em.
-        // TODO: When commands fail, tell the user the reason instead of just silence.
+        ctx.reply("You don't exist!").await?;
         return Ok(());
     };
 
